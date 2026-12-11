@@ -1183,7 +1183,7 @@ function renderPerfil(){
     {k:'b',l:'Total na Bahia',al:'r',w:130,x:xr('b'),cell:r=>`<b>${fmtR(r.b)}</b>`},
     {k:'comp',l:'Produção · Comércio',ns:1,noExp:1,w:300,cell:comp},
     {k:'pp',l:'% produção',al:'r',w:110,x:r=>nf(1).format(r.pp),cell:r=>`<b style="color:${r.pp>=50?'var(--green)':r.pp>=10?'var(--ink)':'var(--muted)'}">${nf(0).format(r.pp)}%</b>`}]});
-  $('#note-ba').innerHTML=`Utiliza-se como proxy a CNAE principal da empresa, informada à Receita Federal, para classificá-la como produtora (CNAE 05 a 33) ou comerciante revendedora (CNAE 45 a 47). Dos fornecedores locais, <b>${pct(tb[0]?100*tb[2]/tb[0]:0)}</b> apresentam CNAE principal como comércio (revenda) ou não têm CNAE e em <b>${pct(tb[0]?100*tb[1]/tb[0]:0)}</b> a CNAE principal é industrial (produção).`;
+  $('#note-ba').innerHTML=`Nota: Utilizou-se a CNAE principal do fornecedor como proxy para distinguir produtores industriais de comerciantes/revendedores. A informação foi obtida no SIMPAS e complementada por cruzamento com a base da Receita Federal. Foram classificados como produtores industriais os fornecedores com CNAEs principais de 05 a 33 (indústrias extrativas e de transformação). Os fornecedores com CNAEs principais de 45 a 47, bem como aqueles sem CNAE identificada, foram agrupados na categoria comércio/revenda. Dos fornecedores locais, <b>${pct(tb[0]?100*tb[2]/tb[0]:0)}</b> apresentam CNAE principal como comércio (revenda) ou não têm CNAE e em <b>${pct(tb[0]?100*tb[1]/tb[0]:0)}</b> a CNAE principal é industrial (produção).`;
 
   // 5 · secretarias
   setSub('sec',`Fora inclui demais UF e importação, ${at}`);
