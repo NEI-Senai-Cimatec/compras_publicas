@@ -1265,14 +1265,14 @@ function prodRows(f){
 })();
 
 // ---- tabela de detalhamento com filtro e ordenação no cabeçalho de cada coluna
-const pfOf=r=>{const d=(r.cn||'').slice(0,2);return /^\d\d$/.test(d)&&d>='05'&&d<='33'?'Produtor':'Comércio'};
+const pfOf=r=>{const d=(r.cn||'').slice(0,2);return /^\d\d$/.test(d)&&d>='05'&&d<='33'?'Indústria':'Comércio'};
 const PCOLS=[
   {k:'it',l:'Item',w:'15%',lab:r=>r.it,cell:r=>`<span class="nm">${r.it}</span><div class="sb">${r.fam}</div>`},
   {k:'ds',l:'Descrição',w:'23%',lab:r=>r.ds,cell:r=>`<span class="pds" data-tip="${tipA('<b>'+r.cod+'</b><br>'+r.ds)}">${r.ds}</span>`},
   {k:'fo',l:'Fornecedor',w:'19%',lab:r=>r.fo,cell:r=>`<span class="nm">${r.fo}</span><div class="sb">CNPJ ${r.cnpj}</div>`},
   {k:'uf',l:'UF',w:'6%',lab:r=>r.uf==='EX'?'Exterior':r.uf,cell:r=>`<b style="color:${r.uf==='BA'?'var(--blue)':r.uf==='EX'?'var(--ext)':'var(--fora)'}">${r.uf==='EX'?'Exterior':r.uf}</b>`},
   {k:'or',l:'Órgão comprador',w:'15%',lab:r=>r.or,cell:r=>`<span style="font-size:12.5px">${r.or}</span>`},
-  {k:'pf',l:'Perfil do fornecedor',w:'12%',lab:pfOf,cell:r=>{const p=pfOf(r);return `<span class="ptag" style="--c:${p==='Produtor'?'#0C326F':'#5B8AD6'}" title="${p==='Produtor'?'CNAE principal industrial (05 a 33)':'CNAE principal de comércio (45 a 47) ou sem CNAE'}">${p}</span>`}},
+  {k:'pf',l:'Perfil do fornecedor',w:'12%',lab:pfOf,cell:r=>{const p=pfOf(r);return `<span class="ptag" style="--c:${p==='Indústria'?'#0C326F':'#5B8AD6'}" title="${p==='Indústria'?'CNAE principal industrial (05 a 33)':'CNAE principal de comércio (45 a 47) ou sem CNAE'}">${p}</span>`}},
   {k:'v',l:'Total',w:'10%',num:1,cell:r=>`<b>${fmtV(r.v)}</b>`}];
 let PT={sort:['v',-1],f:{},page:0,open:null};   // f[k] = {eq:'valor exato'} ou {txt:'palavras'}
 const ptPassa=(r,k,F)=>{if(!F)return true;const L=PCOLS.find(c=>c.k===k).lab(r);if(F.eq!=null)return L===F.eq;return pMatch(' '+pQ(L),pQ(F.txt))};
@@ -1292,8 +1292,8 @@ function renderProdTabela(){
   const it=(a,b,c)=>`<span class="pki"><small>${a}</small><b>${b}</b>${c?`<em>${c}</em>`:''}</span>`;
   $('#prod-kpis').innerHTML=`<div class="pkl">${it('Valor comprado',fmtV(T))}${it('Fornecedores',nf(0).format(nF))}</div>
     <div class="pkl">${it('Comprado de fornecedores da Bahia',fmtV(ba),pctTxt(ba,T)+' do valor comprado')}${it('De fornecedores de fora da Bahia',fmtV(fo),pctTxt(fo,T))}</div>
-    <div class="pkl">${it('Dos fornecedores da Bahia: produtores',fmtV(bo[0]),pctTxt(bo[0],ba)+' do comprado na Bahia')}${it('Comércio, revenda (inclui sem CNAE)',fmtV(rev),pctTxt(rev,ba))}
-    <span class="i" tabindex="0" data-tip="${tipA('<b>Como ler</b><br>Valor comprado: soma das compras da tabela, com a pesquisa e os filtros aplicados.<br>Bahia e fora: pela UF do fornecedor na compra.<br>Produtor: fornecedor baiano com CNAE principal industrial (05 a 33) na Receita Federal.<br>Comércio, revenda: CNAE principal de comércio (45 a 47) ou CNPJ sem atividade informada.')}" aria-label="Como ler os indicadores">i</span></div>`;
+    <div class="pkl">${it('Dos fornecedores da Bahia: industrial',fmtV(bo[0]),pctTxt(bo[0],ba)+' do comprado na Bahia')}${it(' | comercial',fmtV(rev),pctTxt(rev,ba))}
+    <span class="i" tabindex="0" data-tip="${tipA('<b>Como ler</b><br>Valor comprado: soma das compras da tabela, com a pesquisa e os filtros aplicados.<br>Bahia e fora: pela UF do fornecedor na compra.<br>Fornecedor industrial: CNAE principal (05 a 33) identificada na Receita Federal.<br>Fornecedor comercial: CNAE principal (45 a 47), bem como sem CNAE identificada na Receita Federal')}" aria-label="Como ler os indicadores">i</span></div>`;
   const [sk,sd]=PT.sort,col=PCOLS.find(c=>c.k===sk);
   const S=R.slice().sort(col.num?(a,b)=>sd*(a.v-b.v):(a,b)=>sd*col.lab(a).localeCompare(col.lab(b),'pt-BR'));
   const size=5000,np=Math.max(1,Math.ceil(S.length/size));PT.page=Math.min(PT.page,np-1);PT.np=np;
