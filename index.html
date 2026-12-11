@@ -1174,14 +1174,14 @@ function renderPerfil(){
   // 4 · fornecedores locais: composição produção x comércio x outra
   const L=G.filter(r=>r.b>0);L.forEach(r=>r.pp=r.b?100*r.prod/r.b:0);
   const tb=L.reduce((a,r)=>[a[0]+r.b,a[1]+r.prod,a[2]+r.com,a[3]+r.out,a[4]+r.ind],[0,0,0,0,0]);
-  setSub('ba',`Compras públicas de fornecedores baianos por produto adquirido, segundo a atividade principal do fornecedor (indústria ou comércio), ${at}`);
+  setSub('ba',`Compras públicas de fornecedores baianos por setor de origem do produto, segundo a atividade principal do fornecedor (indústria ou comércio), ${at}`);
   const comp=r=>{const t=r.b,p=[[r.prod,CB.prod,'Produção'],[r.com,CB.com,'Comércio, revenda']];
     return`<div class="stk" data-tip="${tipA(`<b>${r.n}</b> · ${fmtR(t)}<br>`+p.map(([v,c,l])=>`<i class='tq' style='background:${c}'></i>${l}: ${fmtR(v)} (${PCT(v,t)})`).join('<br>'))}">${p.map(([v,c])=>`<i style="width:${t?100*v/t:0}%;background:${c}"></i>`).join('')}</div>`};
   Table($('#tb-bahia'),{rows:L,sort:['b','desc'],maxH:440,reg:'perfil',title:'Fornecedores locais, Bahia, por CNAE principal do fornecedor (R$ mi de 2025), '+at,
     xcols:[{k:'prod',l:'Produção',x:xr('prod')},{k:'com',l:'Comércio (revenda)',x:xr('com')}],cols:[
-    {k:'n',l:'Produto adquirido',text:1,x:r=>r.c+' '+r.n,cell:nameCell},
+    {k:'n',l:'Setor do produto',text:1,x:r=>r.c+' '+r.n,cell:nameCell},
     {k:'b',l:'Valor comprado na Bahia',al:'r',w:130,x:xr('b'),cell:r=>`<b>${fmtR(r.b)}</b>`},
-    {k:'comp',l:'Perfil do fornecedor: indústria × comércio',ns:1,noExp:1,w:300,cell:comp},
+    {k:'comp',l:'Atividade principal do fornecedor: indústria × comércio',ns:1,noExp:1,w:300,cell:comp},
     {k:'pp',l:'% de fornecedores industriais',al:'r',w:110,x:r=>nf(1).format(r.pp),cell:r=>`<b style="color:${r.pp>=50?'var(--green)':r.pp>=10?'var(--ink)':'var(--muted)'}">${nf(0).format(r.pp)}%</b>`}]});
   $('#note-ba').innerHTML=`Nota: Utilizou-se a CNAE principal do fornecedor como proxy para distinguir produtores industriais de comerciantes/revendedores. A informação foi obtida no SIMPAS e complementada por cruzamento com a base da Receita Federal. Foram classificados como produtores industriais os fornecedores com CNAEs principais de 05 a 33 (indústrias extrativas e de transformação). Os fornecedores com CNAEs principais de 45 a 47, bem como aqueles sem CNAE identificada, foram agrupados na categoria comércio/revenda. Dos fornecedores locais, <b>${pct(tb[0]?100*tb[2]/tb[0]:0)}</b> apresentam CNAE principal como comércio (revenda) ou não têm CNAE e em <b>${pct(tb[0]?100*tb[1]/tb[0]:0)}</b> a CNAE principal é industrial (produção).`;
 
