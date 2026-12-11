@@ -1163,7 +1163,7 @@ function renderPerfil(){
   const xr=k=>r=>nf(2).format(r[k]);
 
   // 3 · Bahia x Fora por grupo CNAE
-  setSub('grp',`Por grupo CNAE do produto comprado, ${at}. Fora inclui demais UF e importação.`);
+  setSub('grp',`Por grupo CNAE principal do fornecedor, ${at}. Fora inclui demais UF e importação.`);
   Table($('#tb-grupos'),{rows:G,sort:['t','desc'],maxH:440,reg:'perfil',title:'Fornecedores: Bahia x Fora, por grupo CNAE (R$ mi de 2025), '+at,cols:[
     {k:'n',l:'Grupo CNAE',text:1,x:r=>r.c+' '+r.n,cell:nameCell},
     {k:'t',l:'Total',al:'r',w:120,x:xr('t'),cell:r=>`<b>${fmtR(r.t)}</b>`},
