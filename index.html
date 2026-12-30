@@ -432,12 +432,12 @@ aside .f.on>label{color:var(--navy)}
 #p-visao .hov:hover{filter:brightness(1.15)}
 /* mapa */
 #p-visao .mapw{display:flex;flex-direction:column;gap:12px}
-#p-visao #vgMap{width:100%;height:calc(var(--vh) - 320px);min-height:300px;display:block;margin:0 auto}
+#p-visao #vgMap{width:100%;height:calc(var(--vh) - 300px);min-height:300px;display:block;margin:0 auto}
 #p-visao #vgMap path{transition:fill .25s}
 #p-visao #vgMap path:hover{filter:brightness(1.1)}
 #p-visao .leg{display:flex;gap:8px;align-items:center;font-size:11.5px;color:#9FB0BC;margin-top:8px;flex-wrap:wrap}
 #p-visao .leg i{display:inline-block;width:11px;height:11px;border-radius:3px}
-#p-visao #vgLeg{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center}#p-visao #vgLeg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#p-visao #vgLeg b{font-weight:600}#p-visao #vgLeg em{flex-basis:100%;height:0}
+#p-visao #vgLeg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}#p-visao #vgLeg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#p-visao #vgLeg b{font-weight:600}
 #p-visao .chip{margin-left:auto;border:1px dashed #4A6070;background:transparent;border-radius:14px;padding:4px 11px;font-size:12px;cursor:pointer;color:#E9F1F5}
 #p-visao .chip.on{border:2px solid var(--mint);color:var(--mint)}
 #p-visao .sbx{background:var(--card);border-radius:18px;padding:12px 14px 10px}
@@ -594,7 +594,7 @@ aside .f.on>label{color:var(--navy)}
         <div class="tx">
           <h2 class="kk">Potencial de retenção das compras públicas para a indústria baiana</h2>
           <div class="bn" id="vgB4">R$ 188,5 milhões</div>
-          <p class="bs it">Retenção estimada de 10% das compras externas nas 27 atividades industriais analisadas</p>
+          <p class="bs it">Retenção estimada de 10% das compras externas de materiais, com exceção de edição de livros e serviços de tecnologia da informação</p>
         </div>
         <div class="vsv"></div>
       </div>
@@ -632,7 +632,7 @@ aside .f.on>label{color:var(--navy)}
         </div>
       </div>
       <!-- 4 oportunidades -->
-      <div class="vl" data-l="4"><div id="vgAc"></div><div class="vsrc">Fonte: elaboração própria. Nota: em 2025, as compras de materiais fora da Bahia somaram R$ 1,89 bilhão, dos quais R$ 1,88 bilhão corresponde às 27 atividades analisadas, base da estimativa. Os R$ 11,45 milhões restantes não entraram no cálculo e são quase todos de edição de livros e serviços de tecnologia da informação.</div></div>
+      <div class="vl" data-l="4"><div id="vgAc"></div><div class="vsrc">Fonte: elaboração própria. Nota: em 2025, as compras de materiais fora da Bahia somaram R$ 1,89 bilhão, dos quais R$ 1,88 bilhão corresponde às 27 atividades analisadas, base da estimativa. Os R$ 11,45 milhões restantes não entraram no cálculo e são quase todos de edição de livros e serviços de tecnologia da informação, atividades não configuradas como industriais nesse exercício.</div></div>
       <!-- 5 impacto simulado (valores calculados pela aba Simulação de impacto) -->
       <div class="vl" data-l="5"><div class="img4" id="vgIm"></div><div class="vsrc" id="vgImN"></div></div>
     </div>
@@ -778,7 +778,7 @@ aside .f.on>label{color:var(--navy)}
       <li>Balassa, B. (1965). Trade liberalisation and revealed comparative advantage. <i>The Manchester School</i>, 33(2).</li>
       <li>Hausmann, R.; Klinger, B. (2007). The structure of the product space and the evolution of comparative advantage. <i>CID Working Paper</i> 146, Harvard University.</li>
       <li>Hidalgo, C. A.; Klinger, B.; Barabási, A.-L.; Hausmann, R. (2007). The product space conditions the development of nations. <i>Science</i>, 317.</li>
-      <li>MOTA, Mabel Diz Marques. <b>Dinâmica espacial da atividade tecnológica no Brasil</b>. 2022. 209 f. Tese (Doutorado em Economia) – Faculdade de Ciências Econômicas, Universidade Federal da Bahia, Salvador, 2022. Disponível em: <a href="https://repositorio.ufba.br/items/92269758-fa9f-4a67-a481-8bdb161d8de0" target="_blank" rel="noopener" style="color:var(--blue)">repositorio.ufba.br</a>.</li>
+      <li>MOTA, Mabel Diz Marques. <i>Dinâmica espacial da atividade tecnológica no Brasil</i>. 2022. 209 f. Tese (Doutorado em Economia) – Faculdade de Ciências Econômicas, Universidade Federal da Bahia, Salvador, 2022. Disponível em: <a href="https://repositorio.ufba.br/items/92269758-fa9f-4a67-a481-8bdb161d8de0" target="_blank" rel="noopener" style="color:var(--blue)">repositorio.ufba.br</a>.</li>
       <li>Neffke, F.; Henning, M.; Boschma, R. (2011). How do regions diversify over time? <i>Economic Geography</i>, 87(3).</li>
       <li>OECD (2008). <i>Handbook on constructing composite indicators: methodology and user guide</i>. Paris: OECD Publishing.</li>
     </ul>
@@ -1072,7 +1072,7 @@ const split=(b,f)=>`<div class="bar" role="img" aria-label="Na Bahia ${nf(0).for
     const rd=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/p)*p},LM=[.05,.2,.5].map(f=>rd(f*mx));   // limites da escala: 5%, 20% e 50% do maior estado, arredondados
     const col=v=>!v?'#22333F':v>=LM[2]?'#B85F00':v>=LM[1]?'#E8800C':v>=LM[0]?'#F6C48A':'#FDEBD5';
     const ml=mx<1,ln=v=>new Intl.NumberFormat('pt-BR',{maximumSignificantDigits:2}).format(ml?v*1000:v);
-    P.querySelector('#vgLeg').innerHTML=`<b>${ml?'R$ mil':'R$ milhões'}</b>`+[['#FDEBD5','até '+ln(LM[0])],['#F6C48A',ln(LM[0])+' a '+ln(LM[1])],['#E8800C',ln(LM[1])+' a '+ln(LM[2])],['#B85F00','acima de '+ln(LM[2])]].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')+'<em></em><span><i style="background:#1351B4"></i>Bahia (estado comprador)</span><span><i style="background:#22333F;box-shadow:0 0 0 1px #5C7382"></i>Sem compras</span>';
+    P.querySelector('#vgLeg').innerHTML=`<b>${ml?'R$ mil':'R$ milhões'}</b>`+[['#FDEBD5','até '+ln(LM[0])],['#F6C48A',ln(LM[0])+' a '+ln(LM[1])],['#E8800C',ln(LM[1])+' a '+ln(LM[2])],['#B85F00','acima de '+ln(LM[2])]].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
     let s='';
     for(const [u,d] of Object.entries(VD.PATHS)){const v=V[u]||0,ba=u==='BA',on=SU===u;
       const tp=ba?T('Bahia',['Estado comprador']):T(UFN[u],[v?mi(v):'Sem compras',v?M(pc(100*v/tot)+' do comprado fora'+(SG?' em '+gname(SG).toLowerCase():'')):'',v&&!SG?M('Clique para ver as atividades'):'']);
